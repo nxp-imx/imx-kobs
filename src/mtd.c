@@ -456,7 +456,7 @@ int mtd_write_page(struct mtd_data *md, int chip, loff_t ofs, int ecc)
 
 		/* copy meta first */
 		memcpy(oobdata, md->buf, nfc_geo->metadata_size_in_bytes);
-		src_bit_off += nfc_geo->metadata_size_in_bytes * 8;
+		src_bit_off = nfc_geo->metadata_size_in_bytes * 8;
 		oob_bit_off = src_bit_off;
 		ecc_chunk_count = nfc_geo->ecc_chunk_count;
 
