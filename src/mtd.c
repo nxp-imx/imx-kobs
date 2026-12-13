@@ -1053,7 +1053,7 @@ struct mtd_data *mtd_open(const struct mtd_config *cfg, int flags)
 		mp->ecc = 1;
 	}
 
-	if (md->part[1].fd >= 0 && md->part[2].fd >=0)
+	if (md->part[0].fd >= 0 && md->part[1].fd >=0)
 		md->flags |= F_MULTICHIP;
 
 	/* if a second partition has been opened, verify that are compatible */
