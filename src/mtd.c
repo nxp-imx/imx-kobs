@@ -333,7 +333,7 @@ int mtd_read_page(struct mtd_data *md, int chip, loff_t ofs, int ecc)
 		/* swap first */
 		swap_bad_block_mark(data, oobdata, nfc_geo, 0);
 		memcpy(md->buf, oobdata, nfc_geo->metadata_size_in_bytes);
-		dst_bit_off += nfc_geo->metadata_size_in_bytes;
+		dst_bit_off = nfc_geo->metadata_size_in_bytes * 8;
 		oob_bit_off = dst_bit_off;
 		ecc_chunk_count = nfc_geo->ecc_chunk_count;
 
@@ -456,7 +456,7 @@ int mtd_write_page(struct mtd_data *md, int chip, loff_t ofs, int ecc)
 
 		/* copy meta first */
 		memcpy(oobdata, md->buf, nfc_geo->metadata_size_in_bytes);
-		src_bit_off += nfc_geo->metadata_size_in_bytes * 8;
+		src_bit_off = nfc_geo->metadata_size_in_bytes * 8;
 		oob_bit_off = src_bit_off;
 		ecc_chunk_count = nfc_geo->ecc_chunk_count;
 
@@ -1053,7 +1053,7 @@ struct mtd_data *mtd_open(const struct mtd_config *cfg, int flags)
 		mp->ecc = 1;
 	}
 
-	if (md->part[1].fd >= 0 && md->part[2].fd >=0)
+	if (md->part[0].fd >= 0 && md->part[1].fd >=0)
 		md->flags |= F_MULTICHIP;
 
 	/* if a second partition has been opened, verify that are compatible */
