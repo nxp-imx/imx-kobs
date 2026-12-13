@@ -333,7 +333,7 @@ int mtd_read_page(struct mtd_data *md, int chip, loff_t ofs, int ecc)
 		/* swap first */
 		swap_bad_block_mark(data, oobdata, nfc_geo, 0);
 		memcpy(md->buf, oobdata, nfc_geo->metadata_size_in_bytes);
-		dst_bit_off += nfc_geo->metadata_size_in_bytes;
+		dst_bit_off = nfc_geo->metadata_size_in_bytes;
 		oob_bit_off = dst_bit_off;
 		ecc_chunk_count = nfc_geo->ecc_chunk_count;
 
