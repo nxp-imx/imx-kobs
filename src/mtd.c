@@ -976,6 +976,11 @@ struct mtd_data *mtd_open(const struct mtd_config *cfg, int flags)
 			goto out;
 		}
 
+		if (i == 0 && md->cfg.chip_0_size)
+			miu->size = md->cfg.chip_0_size;
+		else if (i == 1 && md->cfg.chip_1_size)
+			miu->size = md->cfg.chip_1_size;
+
 		/* verify it's a nand */
 		if (miu->type != MTD_NANDFLASH
 			&& miu->type != MTD_MLCNANDFLASH) {
@@ -3816,9 +3821,9 @@ static const struct {
 } mtd_int_args[] = {
 	ARG_IGNORE(chip_count),
 	ARG_IGNORE(chip_0_offset),
-	ARG_IGNORE(chip_0_size),
+	ARG(chip_0_size),
 	ARG_IGNORE(chip_1_offset),
-	ARG_IGNORE(chip_1_size),
+	ARG(chip_1_size),
 	ARG(search_exponent),
 	ARG(data_setup_time),
 	ARG(data_hold_time),
@@ -4010,10 +4015,10 @@ void mtd_cfg_dump(struct mtd_config *cfg)
 //	Pd(chip_count);
 	Ps(chip_0_device_path);
 //	Pd(chip_0_offset);
-//	Pd(chip_0_size);
+	Pd(chip_0_size);
 	Ps(chip_1_device_path);
 //	Pd(chip_1_offset);
-//	Pd(chip_1_size);
+	Pd(chip_1_size);
 	Pd(search_exponent);
 	Pd(data_setup_time);
 	Pd(data_hold_time);
